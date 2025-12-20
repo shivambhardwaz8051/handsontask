@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>📚 Dynamic Book Gallery</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    body {
+        background-color: #64dff2; 
+    }
+    [data-bs-theme="dark"] body {
+        background-color: #212529; 
+    }
+    .card-img-top {
+        height: 300px; 
+        object-fit: cover; 
+    }
+  </style>
+
+</head>
+<body class="bg-body-tertiary">
+  <header class="py-3 border-bottom bg-body-secondary shadow-sm sticky-top">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <h1 class="h4 m-0 text-primary">📚 **Book Gallery** (Dynamic)</h1>
+
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+
+        <button id="themeToggle" class="btn btn-outline-secondary" title="Toggle Dark/Light Mode">
+          <span id="themeIcon">🌓</span> Theme
+        </button>
+
+        <button id="loadBtn" class="btn btn-primary">
+          Load Sample Data
+        </button>
+
+        <div class="input-group">
+          <span class="input-group-text">🔍</span>
+          <input id="searchInput" type="search" class="form-control" placeholder="Title or Author" />
+        </div>
+
+        <select id="sortSelect" class="form-select">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price ↑</option>
+          <option value="price-desc">Price ↓</option>
+          <option value="rating-desc">Rating ↓</option>
+          <option value="rating-asc">Rating ↑</option>
+        </select>
+
+        <button class="btn btn-success" data-bs-toggle="collapse" data-bs-target="#addForm">
+          ➕ Add Book
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-4">
+
+    <section id="quickAddSection" class="mb-4">
+      <h2 class="h6 mb-2 text-muted">🚀 Quick Add Suggestions:</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-sm btn-outline-info quick-add-btn"
+                data-title="The Great Gatsby" data-author="F. Scott Fitzgerald"
+                data-price="499.50" data-rating="4.4" data-category="Classic"
+                data-cover="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1490528560i/467882.jpg">
+          📖 Gatsby
+        </button>
+        <button class="btn btn-sm btn-outline-warning quick-add-btn"
+                data-title="Sapiens" data-author="Yuval Noah Harari"
+                data-price="750.00" data-rating="4.6" data-category="Non-Fiction"
+                data-cover="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1420585954i/23692271.jpg">
+          🧠 Sapiens
+        </button>
+        <button class="btn btn-sm btn-outline-danger quick-add-btn"
+                data-title="Dune" data-author="Frank Herbert"
+                data-price="550.99" data-rating="4.8" data-category="Sci-Fi"
+                data-cover="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1585800778i/44076.jpg">
+          🏜️ Dune
+        </button>
+      </div>
+    </section>
+
+    <section id="addForm" class="collapse mb-4">
+      <div class="card shadow border-secondary">
+        <div class="card-header bg-secondary text-white">
+            <h2 class="h5 m-0">✏️ Add a New Book</h2>
+        </div>
+        <div class="card-body">
+          <form id="bookForm" class="row g-3">
+            <div class="col-md-6">
+              <label for="title" class="form-label">Title *</label>
+              <input id="title" class="form-control" type="text" required />
+            </div>
+            <div class="col-md-6">
+              <label for="author" class="form-label">Author *</label>
+              <input id="author" class="form-control" type="text" required />
+            </div>
+
+            <div class="col-sm-4">
+              <label for="price" class="form-label">Price (₹) *</label>
+              <input id="price" class="form-control" type="number" min="0" step="0.01" required />
+            </div>
+            <div class="col-sm-4">
+              <label for="rating" class="form-label">Rating (0–5) *</label>
+              <input id="rating" class="form-control" type="number" min="0" max="5" step="0.1" required />
+            </div>
+            <div class="col-sm-4">
+              <label for="category" class="form-label">Category</label>
+              <input id="category" class="form-control" type="text" placeholder="e.g., Fiction, Thriller" />
+            </div>
+
+            <div class="col-12">
+              <label for="cover" class="form-label">Cover URL (optional)</label>
+              <input id="cover" class="form-control" type="url" placeholder="https://…" />
+              <div class="form-text">If omitted, a colored SVG cover is generated automatically.</div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-success me-2" type="submit">💾 Save Book</button>
+              <button class="btn btn-outline-danger" type="reset">🗑️ Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section aria-live="polite">
+      <h2 class="h4 mb-3">📚 Book List</h2>
+      <div id="emptyState" class="alert alert-info d-none text-center p-4 border-info">
+        No books to display. Click **Load Sample Data** or add your own using **➕ Add Book**.
+      </div>
+
+      <div id="bookGrid" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-body-secondary border-top py-3 mt-5">
+    <div class="container small text-muted text-center">
+      © <span id="y"></span> Dynamic Book List — Task 7. Built with **Bootstrap 5**.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  
+  <script>
+    let books = [];
+    const bookGrid = document.getElementById('bookGrid');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+
+    const sampleBooks = [
+        { id: 1, title: "To Kill a Mockingbird", author: "Harper Lee", price: 650.00, rating: 4.5, category: "Classic", cover: "https://m.media-amazon.com/images/I/81gkyAx5-RL._AC_UF1000,1000_QL80_.jpg" },
+        { id: 2, title: "1984", author: "George Orwell", price: 499.00, rating: 4.7, category: "Dystopian", cover: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDeh-Rh6Xmg9cN2g8p8Sdl4m8KDlu1hTpjmg&s" },
+        { id: 3, title: "The Hobbit", author: "J.R.R. Tolkien", price: 800.00, rating: 4.6, category: "Fantasy", cover: "https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1546071216i/5907.jpg" },
+        { id: 4, title: "The Martian", author: "Andy Weir", price: 550.50, rating: 4.3, category: "Sci-Fi", cover: "https://m.media-amazon.com/images/I/71qnbMNVsWL._AC_UF1000,1000_QL80_.jpg" },
+    ];
+
+    function createBookCard(book) {
+        const coverUrl = book.cover && book.cover.startsWith('http') 
+            ? book.cover 
+            : 'https://via.placeholder.com/200x300/6c757d/ffffff?text=No+Cover';
+            
+        return `
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="${coverUrl}" class="card-img-top" alt="Cover of ${book.title}" loading="lazy">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">${book.title}</h5>
+                        <p class="card-text small text-muted">by **${book.author}**</p>
+                        <div class="mt-auto">
+                            <span class="badge text-bg-secondary">${book.category || 'N/A'}</span>
+                            <p class="h6 mt-2">₹${book.price.toFixed(2)}</p>
+                            <span class="text-warning">
+                                ${'⭐'.repeat(Math.floor(book.rating))}
+                                (${book.rating.toFixed(1)})
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function searchBooks() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        let filteredBooks = books;
+
+        if (searchTerm) {
+            filteredBooks = books.filter(book => 
+                book.title.toLowerCase().includes(searchTerm) || 
+                book.author.toLowerCase().includes(searchTerm)
+            );
+        }
+        
+        renderBookList(filteredBooks);
+    }
+
+    function renderBookList(bookList) {
+        bookGrid.innerHTML = '';
+        
+        if (bookList.length === 0) {
+            bookGrid.classList.add('d-none');
+            emptyState.classList.remove('d-none');
+        } else {
+            bookList.forEach(book => {
+                bookGrid.innerHTML += createBookCard(book);
+            });
+            bookGrid.classList.remove('d-none');
+            emptyState.classList.add('d-none');
+        }
+    }
+
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    document.getElementById('loadBtn').addEventListener('click', () => {
+        books = sampleBooks;
+        renderBookList(books); 
+        alert('Sample Data Loaded!');
+    });
+
+    searchInput.addEventListener('input', searchBooks);
+
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const htmlElement = document.documentElement;
+
+    function loadTheme() {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-bs-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+    }
+
+    function updateThemeIcon(theme) {
+        themeIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
+    }
+
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-bs-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        htmlElement.setAttribute('data-bs-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        updateThemeIcon(newTheme);
+    });
+    loadTheme();
+
+    const quickAddButtons = document.querySelectorAll('.quick-add-btn');
+    const formElements = {
+        title: document.getElementById('title'),
+        author: document.getElementById('author'),
+        price: document.getElementById('price'),
+        rating: document.getElementById('rating'),
+        category: document.getElementById('category'),
+        cover: document.getElementById('cover'),
+    };
+
+    quickAddButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            formElements.title.value = button.getAttribute('data-title');
+            formElements.author.value = button.getAttribute('data-author');
+            formElements.price.value = button.getAttribute('data-price');
+            formElements.rating.value = button.getAttribute('data-rating');
+            formElements.category.value = button.getAttribute('data-category');
+            formElements.cover.value = button.getAttribute('data-cover');
+
+            const addFormCollapse = document.getElementById('addForm');
+            if (!addFormCollapse.classList.contains('show')) {
+                 if (typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
+                    new bootstrap.Collapse(addFormCollapse).show();
+                 }
+            }
+        });
+    });
+
+    document.getElementById('bookForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Book saved! (Logic for saving to array needs to be implemented)');
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', () => {
+        alert('Sorting logic needs to be implemented!');
+    });
+
+    renderBookList(books);
+
+  </script>
+</body>
+</html>

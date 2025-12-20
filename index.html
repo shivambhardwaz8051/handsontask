@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:#fff;
+  overflow:hidden;
+  transition:0.6s;
+
+  /* DARK MAROON ANIMATION */
+  background:linear-gradient(
+    120deg,
+    #2b0000,
+    #5c0a12,
+    #8b1d2c,
+    #5c0a12,
+    #2b0000
+  );
+  background-size:600% 600%;
+  animation:bg 45s ease-in-out infinite;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* DARK GLOW */
+body::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,120,120,0.18), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(120,0,0,0.25), transparent 45%);
+  animation:float 30s ease-in-out infinite alternate;
+}
+
+/* LIGHT THEME */
+body.light{
+  color:#000;
+  background:linear-gradient(135deg,#ffe5e5,#fff7f7);
+  animation:none;
+}
+body.light::before{display:none}
+
+@keyframes float{
+  from{transform:translateY(-20px)}
+  to{transform:translateY(20px)}
+}
+
+.container{
+  position:relative;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(20px);
+  padding:45px;
+  border-radius:22px;
+  text-align:center;
+  width:360px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.6);
+  animation:card 0.9s ease;
+}
+
+@keyframes card{
+  from{opacity:0;transform:translateY(30px) scale(0.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+body.light .container{
+  background:#fff;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+h2{
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  padding:15px;
+  margin:12px 0;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  outline:none;
+  background:rgba(255,255,255,0.9);
+}
+
+button{
+  width:100%;
+  padding:14px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#8b1d2c,#b83246);
+  color:white;
+  cursor:pointer;
+  margin-top:10px;
+  transition:0.35s;
+}
+
+body.light button{
+  background:linear-gradient(135deg,#ff6b6b,#ff8787);
+}
+
+button:hover{
+  transform:translateY(-4px);
+}
+
+/* LOGIN HINT */
+.hint{
+  margin-top:18px;
+  font-size:14px;
+  line-height:1.6;
+  background:rgba(0,0,0,0.35);
+  padding:10px;
+  border-radius:10px;
+}
+
+body.light .hint{
+  background:#f3f3f3;
+}
+
+/* THEME BUTTON */
+.themeBtn{
+  position:absolute;
+  top:18px;
+  right:18px;
+  background:rgba(255,255,255,0.8);
+  border:none;
+  font-size:22px;
+  border-radius:50%;
+  cursor:pointer;
+  width:45px;
+  height:45px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 0 12px rgba(0,0,0,0.4);
+}
+</style>
+</head>
+
+<body>
+<button class="themeBtn" onclick="toggleTheme()">🌙</button>
+
+<div class="container">
+  <h2>Login</h2>
+
+  <input type="text" id="email" placeholder="Enter Username">
+  <input type="password" id="password" placeholder="Enter Password">
+  <button onclick="login()">Login</button>
+
+  <div class="hint">
+    <b>Demo Login</b><br>
+    Username: <b>shreyam</b><br>
+    Password: <b>8051</b>
+  </div>
+</div>
+
+<script>
+function login(){
+  var e=document.getElementById("email").value;
+  var p=document.getElementById("password").value;
+
+  if(e==="shreyam" && p==="8051"){
+    window.location.href="tasks.html";
+  }else{
+    alert("Invalid Username or Password");
+  }
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  var btn=document.querySelector(".themeBtn");
+  btn.innerHTML = document.body.classList.contains("light") ? "🌞" : "🌙";
+}
+</script>
+</body>
+</html>

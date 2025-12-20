@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greeting UI Modern</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Poppins, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4b0b0b, #8b1111, #c72f2f);
+      /*   Dark red      Deep red     Light red */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      background: #2e0505;
+      padding: 35px 45px;
+      border-radius: 20px;
+      width: 650px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    .card h2 {
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 25px;
+      font-size: 22px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    label {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    input, select {
+      padding: 8px 12px;
+      font-size: 15px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      width: 150px;
+    }
+
+    button {
+      margin-top: 22px;
+      width: 160px;
+      padding: 12px 10px;
+      background: #ffcc33;
+      color: #000;
+      font-weight: 700;
+      border-radius: 25px;
+      border: none;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      background: #ffe27f;
+    }
+
+    .output {
+      margin-top: 20px;
+      display: none;
+      color: #fff2e6;
+      font-size: 18px;
+      font-weight: 600;
+      animation: fade 0.5s ease-in-out;
+    }
+
+    @keyframes fade {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>Welcome! Enter your details:</h2>
+
+    <form id="greetForm">
+      <div class="row">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Mood:</label>
+        <select name="mood" required>
+          <option value="" disabled selected>Choose...</option>
+          <option value="happy">Happy</option>
+          <option value="excited">Excited</option>
+          <option value="calm">Calm</option>
+        </select>
+      </div>
+
+      <button type="submit">Greet me!</button>
+    </form>
+
+    <p id="output" class="output"></p>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById("greetForm");
+  const output = document.getElementById("output");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = form.name.value;
+    const mood = form.mood.value;
+
+    let greet = "";
+    const time = new Date().getHours();
+
+    if (time < 12) greet = "Good Morning";
+    else if (time < 18) greet = "Good Afternoon";
+    else greet = "Good Evening";
+
+    output.textContent = `${greet} ${name}, you're feeling ${mood} today 🌟`;
+    output.style.display = "block";
+
+    setTimeout(() => {
+      output.style.display = "none";
+      form.reset();
+    }, 3000);
+  });
+</script>
+
+</body>
+</html>
+

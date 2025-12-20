@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini Shop – Task 12</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* VARIABLES */
+    :root {
+      --color-primary: #8cffff;
+      --color-primary-dark: #303f9f;
+      --color-accent: #ff4081;
+      --color-text: #212121;
+      --color-text-inverted: #ffffff;
+      --color-background-light: #2fa79b;
+      --color-background-dark: #333333;
+      --color-surface-light: #ffffff;
+      --color-surface-dark: #424242;
+      --color-border: #cccccc;
+      --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --spacing-unit: 8px;
+    }
+
+    /* THEME SWITCHING */
+    [data-theme="light"] {
+      --bg-color: var(--color-background-light);
+      --text-color: var(--color-text);
+      --surface-color: var(--color-surface-light);
+      --shadow-color: rgba(0, 0, 0, 0.1);
+      --btn-outline-color: var(--color-primary);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: var(--color-background-dark);
+      --text-color: var(--color-text-inverted);
+      --surface-color: var(--color-surface-dark);
+      --shadow-color: rgba(255, 255, 255, 0.1);
+      --btn-outline-color: var(--color-accent);
+    }
+
+    /* BASE STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      line-height: 1.6;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.3s, color 0.3s;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: calc(var(--spacing-unit) * 3);
+    }
+
+    h1, h2 {
+      color: var(--color-primary-dark);
+    }
+
+    /* APP LAYOUT */
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .app__header {
+      background-color: var(--color-primary);
+      color: var(--color-text-inverted);
+      padding: calc(var(--spacing-unit) * 2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: calc(var(--spacing-unit) * 4);
+      border-radius: var(--spacing-unit);
+      box-shadow: 0 4px 8px var(--shadow-color);
+    }
+
+    .app__brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .app__logo {
+      font-size: 2rem;
+      margin-right: var(--spacing-unit);
+    }
+
+    .app__main {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: calc(var(--spacing-unit) * 4);
+    }
+
+    /* BUTTONS */
+    .btn {
+      padding: var(--spacing-unit) calc(var(--spacing-unit) * 2);
+      border: none;
+      border-radius: var(--spacing-unit);
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .btn--primary {
+      background-color: var(--color-accent);
+      color: var(--color-text-inverted);
+    }
+
+    .btn--primary:hover {
+      background-color: darken(var(--color-accent), 10%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn--outline {
+      background-color: transparent;
+      color: var(--btn-outline-color);
+      border: 2px solid var(--btn-outline-color);
+    }
+
+    .btn--outline:hover {
+      background-color: var(--btn-outline-color);
+      color: var(--color-text-inverted);
+    }
+
+    .theme-toggle {
+      background: var(--surface-color);
+      color: var(--text-color);
+      padding: var(--spacing-unit);
+      border-radius: var(--spacing-unit);
+      border: 1px solid var(--color-border);
+      cursor: pointer;
+    }
+
+    /* PRODUCTS SECTION */
+    .products {
+      padding: calc(var(--spacing-unit) * 2);
+      background-color: var(--surface-color);
+      border-radius: var(--spacing-unit);
+      box-shadow: 0 2px 4px var(--shadow-color);
+    }
+
+    .products__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: calc(var(--spacing-unit) * 3);
+      margin-top: calc(var(--spacing-unit) * 2);
+    }
+
+    .product-card {
+      background-color: var(--bg-color);
+      border: 1px solid var(--color-border);
+      border-radius: var(--spacing-unit);
+      padding: var(--spacing-unit) * 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 1px 3px var(--shadow-color);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 6px var(--shadow-color);
+    }
+
+    .product-card__icon {
+      font-size: 3rem;
+      margin-bottom: var(--spacing-unit);
+    }
+
+    .product-card__name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: var(--spacing-unit) / 2;
+    }
+
+    .product-card__price {
+      color: var(--color-accent);
+      font-size: 1.1rem;
+      margin-bottom: var(--spacing-unit) * 2;
+    }
+
+    /* CART SECTION */
+    .cart {
+      padding: calc(var(--spacing-unit) * 2);
+      background-color: var(--surface-color);
+      border-radius: var(--spacing-unit);
+      box-shadow: 0 2px 4px var(--shadow-color);
+      height: fit-content;
+      position: sticky;
+      top: calc(var(--spacing-unit) * 3);
+    }
+
+    .cart__title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: calc(var(--spacing-unit) * 2);
+      padding-bottom: var(--spacing-unit);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .cart__count {
+      background-color: var(--color-accent);
+      color: var(--color-text-inverted);
+      padding: 2px var(--spacing-unit);
+      border-radius: 50%;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .cart__items {
+      list-style: none;
+      padding: 0;
+      margin-bottom: calc(var(--spacing-unit) * 2);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--spacing-unit) 0;
+      border-bottom: 1px dotted var(--color-border);
+    }
+
+    .cart-item__details {
+      flex-grow: 1;
+    }
+
+    .cart-item__name {
+      font-weight: bold;
+    }
+
+    .cart-item__quantity {
+      font-size: 0.9rem;
+      color: #757575;
+    }
+
+    .cart-item__remove {
+      background-color: transparent;
+      border: none;
+      color: var(--color-accent);
+      cursor: pointer;
+      font-size: 1.2rem;
+      margin-left: var(--spacing-unit);
+      line-height: 1;
+    }
+
+    .cart-item__remove:hover {
+      opacity: 0.7;
+    }
+
+    .cart__footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.3rem;
+      font-weight: bold;
+      padding: var(--spacing-unit) 0;
+      margin-top: var(--spacing-unit);
+      border-top: 2px solid var(--color-primary);
+      margin-bottom: calc(var(--spacing-unit) * 2);
+    }
+
+    #clear-cart {
+      width: 100%;
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 900px) {
+      .app__main {
+        grid-template-columns: 1fr;
+      }
+
+      .cart {
+        position: static;
+        margin-top: calc(var(--spacing-unit) * 4);
+      }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div class="app">
+    <header class="app__header">
+      <div class="app__brand">
+        <span class="app__logo">🛒</span>
+        <h1>Mini Shop</h1>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button">
+        🌞 Light
+      </button>
+    </header>
+
+    <main class="app__main">
+      <section class="products">
+        <h2>Products</h2>
+        <div id="product-list" class="products__grid">
+          </div>
+      </section>
+
+      <aside class="cart">
+        <h2 class="cart__title">
+          Cart
+          <span id="cart-count" class="cart__count">0</span>
+        </h2>
+        <ul id="cart-items" class="cart__items">
+          </ul>
+        <div class="cart__footer">
+          <span>Total:</span>
+          <span id="cart-total">₹0.00</span>
+        </div>
+        <button id="clear-cart" class="btn btn--outline" type="button">
+          Clear Cart
+        </button>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const productsData = [
+      { id: 1, name: 'T-Shirt', price: 499.00, icon: '👕' },
+      { id: 2, name: 'Sneakers', price: 1999.50, icon: '👟' },
+      { id: 3, name: 'Backpack', price: 950.00, icon: '🎒' },
+      { id: 4, name: 'Watch', price: 3500.99, icon: '⌚' },
+      { id: 5, name: 'Headphones', price: 1499.00, icon: '🎧' },
+      { id: 6, name: 'Coffee Mug', price: 150.00, icon: '☕' },
+    ];
+
+    let cart = [];
+
+    const productListElement = document.getElementById('product-list');
+    const cartItemsElement = document.getElementById('cart-items');
+    const cartTotalElement = document.getElementById('cart-total');
+    const cartCountElement = document.getElementById('cart-count');
+    const clearCartButton = document.getElementById('clear-cart');
+    const themeToggleButton = document.getElementById('theme-toggle');
+    const bodyElement = document.body;
+
+    function renderProducts() {
+      productListElement.innerHTML = productsData
+        .map(product => `
+          <div class="product-card">
+            <span class="product-card__icon">${product.icon}</span>
+            <span class="product-card__name">${product.name}</span>
+            <span class="product-card__price">₹${product.price.toFixed(2)}</span>
+            <button class="btn btn--primary" onclick="addToCart(${product.id})">
+              Add to Cart
+            </button>
+          </div>
+        `)
+        .join('');
+    }
+
+    function updateCart() {
+      cartItemsElement.innerHTML = cart
+        .map(item => `
+          <li class="cart-item">
+            <div class="cart-item__details">
+              <span class="cart-item__name">${item.name}</span>
+              <span class="cart-item__quantity">(${item.quantity} x ₹${item.price.toFixed(2)})</span>
+            </div>
+            <span class="cart-item__price">₹${(item.price * item.quantity).toFixed(2)}</span>
+            <button class="cart-item__remove" onclick="removeFromCart(${item.id})">
+              &times;
+            </button>
+          </li>
+        `)
+        .join('');
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      cartTotalElement.textContent = `₹${total.toFixed(2)}`;
+      cartCountElement.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    function addToCart(productId) {
+      const product = productsData.find(p => p.id === productId);
+      const cartItemIndex = cart.findIndex(item => item.id === productId);
+
+      if (cartItemIndex > -1) {
+        cart[cartItemIndex].quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      updateCart();
+    }
+
+    function removeFromCart(productId) {
+      const cartItemIndex = cart.findIndex(item => item.id === productId);
+
+      if (cartItemIndex > -1) {
+        cart[cartItemIndex].quantity -= 1;
+        if (cart[cartItemIndex].quantity === 0) {
+          cart.splice(cartItemIndex, 1);
+        }
+      }
+      updateCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCart();
+    }
+
+    function toggleTheme() {
+      const currentTheme = bodyElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      bodyElement.setAttribute('data-theme', newTheme);
+      themeToggleButton.textContent = newTheme === 'light' ? '🌞 Light' : '🌙 Dark';
+    }
+
+    clearCartButton.addEventListener('click', clearCart);
+    themeToggleButton.addEventListener('click', toggleTheme);
+
+    renderProducts();
+    updateCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Task Manager</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Arial,sans-serif}
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#006622,#00a651,#00cc77);
+  transition:.4s;
+}
+.app{
+  background:#ffffff20;
+  padding:30px;
+  width:380px;
+  border-radius:20px;
+  text-align:center;
+  color:#fff;
+  backdrop-filter:blur(12px);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+h1{margin-bottom:18px;font-size:32px;font-weight:700}
+form{display:flex;gap:10px;margin-bottom:20px}
+input{
+  flex:1;
+  padding:12px 14px;
+  border-radius:12px;
+  border:0;
+  outline:none;
+  font-size:16px;
+  color:#111;
+}
+button{
+  padding:12px 18px;
+  border:0;
+  border-radius:12px;
+  background:#000;
+  color:#fff;
+  cursor:pointer;
+  font-size:16px;
+}
+ul{list-style:none;text-align:left;max-height:250px;overflow-y:auto;padding-right:5px}
+li{
+  background:#ffffff33;
+  margin-bottom:10px;
+  padding:12px 14px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  animation:fade .5s ease;
+}
+.delete{
+  background:red;
+  color:#fff;
+  border:0;
+  padding:6px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:14px;
+}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <h1> Web Task Manager</h1>
+
+  <form id="task-form">
+    <input type="text" id="task-input" placeholder="Add a new task..." autocomplete="off">
+    <button type="submit">Add</button>
+  </form>
+
+  <ul id="task-list"></ul>
+</div>
+
+<script>
+const form=document.getElementById("task-form");
+const input=document.getElementById("task-input");
+const list=document.getElementById("task-list");
+
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const task=input.value.trim();
+  if(!task)return;
+  addTask(task);
+  input.value="";
+});
+
+function addTask(text){
+  const li=document.createElement("li");
+  li.innerHTML=`${text}<button class="delete">Delete</button>`;
+  li.querySelector(".delete").onclick=()=>li.remove();
+  list.appendChild(li);
+}
+</script>
+
+</body>
+</html>

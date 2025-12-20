@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather Dashboard</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Poppins,Arial,sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+  color:#fff;
+
+  background:linear-gradient(135deg,#1b5e20,#a5d6a7);
+  background-size:400% 400%;
+  animation:bg 50s ease-in-out infinite;
+}
+
+/* DARK + LIGHT GREEN SMOOTH ANIMATION */
+@keyframes bg{
+  0%{
+    background-position:0% 50%;
+    background-image:linear-gradient(135deg,#1b5e20,#a5d6a7);
+  }
+  50%{
+    background-position:100% 50%;
+    background-image:linear-gradient(135deg,#2e7d32,#c8e6c9);
+  }
+  100%{
+    background-position:0% 50%;
+    background-image:linear-gradient(135deg,#1b5e20,#a5d6a7);
+  }
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  text-align:center;
+}
+
+h1{
+  font-size:34px;
+  margin-bottom:18px;
+  font-weight:700;
+}
+
+.search-box{
+  display:flex;
+  gap:10px;
+  width:100%;
+  margin-bottom:18px;
+}
+
+input{
+  flex:1;
+  padding:12px 15px;
+  font-size:18px;
+  border-radius:14px;
+  border:0;
+  outline:none;
+  background:#fff;
+  color:#111;
+}
+
+button{
+  padding:12px 18px;
+  background:#000;
+  color:#fff;
+  border:0;
+  border-radius:14px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.card{
+  display:none;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(14px);
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 26px rgba(0,0,0,.4);
+  animation:fade .6s ease;
+  margin-top:12px;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.city{
+  font-size:26px;
+  font-weight:600;
+}
+
+.temp{
+  font-size:48px;
+  font-weight:700;
+  margin:10px 0;
+}
+
+.details{
+  font-size:18px;
+  line-height:1.6;
+}
+
+footer{
+  margin-top:18px;
+  opacity:.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🌦 Weather Dashboard</h1>
+
+  <div class="search-box">
+    <input id="cityInput" type="text" placeholder="Search any city">
+    <button id="checkBtn">Search</button>
+  </div>
+
+  <div id="card" class="card">
+    <div class="city" id="name"></div>
+    <div class="temp" id="temp"></div>
+    <div class="details">
+      <div id="cond"></div>
+      <div id="wind"></div>
+      <div id="time"></div>
+    </div>
+  </div>
+
+  <footer>© <span id="year"></span> Weather App</footer>
+</div>
+
+<script>
+const card=document.getElementById("card");
+const cityName=document.getElementById("name");
+const temp=document.getElementById("temp");
+const cond=document.getElementById("cond");
+const wind=document.getElementById("wind");
+const time=document.getElementById("time");
+
+function codeText(c){
+ if(c===0)return"Clear ☀️";
+ if([1,2].includes(c))return"Partly Cloudy ⛅";
+ if(c===3)return"Cloudy ☁️";
+ if([61,63,65].includes(c))return"Rain 🌧️";
+ if([80,81,82].includes(c))return"Heavy Rain 🌧️🌧️";
+ if([95,96,99].includes(c))return"Thunderstorm ⛈";
+ return"Unknown Weather";
+}
+
+async function getWeather(city){
+ const geo=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=en&format=json`);
+ const g=await geo.json();
+ if(!g.results||!g.results.length)return alert("City not found!");
+ const {name,latitude,longitude,timezone}=g.results[0];
+ const api=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&timezone=${timezone}`);
+ const w=await api.json();
+ const cw=w.current_weather;
+ cityName.textContent=name;
+ temp.textContent=Math.round(cw.temperature)+"°C";
+ cond.textContent="Condition: "+codeText(cw.weathercode);
+ wind.textContent="Wind: "+cw.windspeed+" km/h";
+ time.textContent="Time: "+cw.time;
+ card.style.display="block";
+}
+
+document.getElementById("checkBtn").onclick=()=>{
+ const city=document.getElementById("cityInput").value.trim();
+ if(city)getWeather(city);
+};
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
+
+
+
