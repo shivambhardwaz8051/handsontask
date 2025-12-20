@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shivam Bhardwaj — Portfolio</title>
+
+<style>
+  :root{
+    --bg:#0b0f14;
+    --text:#e9f0f7;
+    --muted:#b7c6d9;
+    --accent1:#6a5cff;
+    --accent2:#00d4ff;
+    --accent3:#ff7ad9;
+    --radius:18px;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial, sans-serif;
+  }
+
+  .bg{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 20% 10%, var(--accent1), transparent 60%),
+    radial-gradient(circle at 80% 5%, var(--accent2), transparent 60%),
+    radial-gradient(circle at 50% -10%, var(--accent3), transparent 60%);
+    filter:blur(55px);
+    opacity:.55;
+    z-index:-1;
+  }
+
+  .container{
+    width:min(1100px, 90%);
+    margin:auto;
+    padding:30px 0;
+  }
+
+  .hero{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    padding:40px;
+    background:rgba(13, 224, 175, 0.07);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:var(--radius);
+    backdrop-filter:blur(6px);
+  }
+
+  /* CIRCULAR IMAGE */
+  .avatar{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid rgba(180, 207, 27, 0.3);
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+    background:#222;
+  }
+
+  h1{ font-size:40px; margin:0; }
+  .subtitle{ color:var(--muted); margin-top:5px; }
+
+  .blurb{ margin:14px 0; max-width:520px; }
+
+  .cta a{
+    display:inline-block;
+    padding:10px 18px;
+    margin-right:10px;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+  }
+
+  .primary{
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    color:#000;
+  }
+  .ghost{
+    border:1px solid var(--muted);
+    color:var(--text);
+  }
+
+  .section{
+    background:rgba(255,255,255,.06);
+    padding:25px;
+    margin-top:30px;
+    border-radius:var(--radius);
+  }
+
+  .pill{
+    display:inline-block;
+    background:rgba(255,255,255,.1);
+    padding:7px 14px;
+    border-radius:20px;
+    margin:5px 5px 0 0;
+  }
+
+  .grid{
+    display:grid;
+    gap:20px;
+  }
+
+  @media(min-width:750px){
+    .grid{ grid-template-columns:1fr 1fr; }
+  }
+
+  footer{
+    text-align:center;
+    margin-top:40px;
+    padding:20px;
+    color:var(--muted);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    
+    <!-- ⭐ WORKING PHOTO (place shivam.jpg in same folder) -->
+    <img src="shivam.jpg" class="avatar" alt="Shivam Bhardwaj">
+
+    <div>
+      <h1>Shivam Bhardwaz</h1>
+      <p class="subtitle">B.Tech Student (1st Year) • Beginner Web Developer</p>
+
+      <p class="blurb">
+        I am a first-year B.Tech student passionate about web development.
+        I am learning HTML, CSS, and JavaScript, and I enjoy making clean UI designs.
+      </p>
+
+      <div class="cta">
+        <a href="#" class="primary">Download CV</a>
+        <a href="mailto:shivam@example.com" class="ghost">Contact Me</a>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="section">
+    <h2>About Me</h2>
+    <p>
+      I am a B.Tech first-year student exploring different areas of computer science.
+      I enjoy building simple UI layouts and learning front-end development.
+    </p>
+
+    <h3>Skills</h3>
+    <div>
+      <span class="pill">HTML</span>
+      <span class="pill">CSS</span>
+      <span class="pill">Responsive Design</span>
+      <span class="pill">JavaScript (Basic)</span>
+      <span class="pill">UI Layouts</span>
+    </div>
+  </section>
+
+  <section class="grid">
+
+    <div class="section">
+      <h3>Highlights</h3>
+      <ul>
+        <li>Practicing modern UI/UX</li>
+        <li>Learning responsive web design</li>
+        <li>Building beginner-level projects</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:shivam@example.com">shivambhardwaz82@gmail.com</a></p>
+      <p>Location: Andhra Pradesh, India</p>
+      <p>Open to: projects & internships</p>
+    </div>
+
+  </section>
+
+  <footer>
+    © <span id="year"></span> Shivam Bhardwaz — Portfolio
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
